@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { Environment, OrbitControls } from '@react-three/drei'
+import { Environment, Lightformer, OrbitControls } from '@react-three/drei'
 import * as THREE from 'three'
 import {
   experienceState,
@@ -151,17 +151,23 @@ function CameraAndMoodRig() {
 
   return (
     <>
-      <ambientLight intensity={0.45} />
+      <ambientLight intensity={0.55} />
       <directionalLight
         ref={keyLightRef}
         position={[4, 6, 5]}
-        intensity={2.2}
+        intensity={2.4}
         color="#fff6eb"
         castShadow
       />
-      <directionalLight position={[-5, -2, 3]} intensity={0.85} color="#8fa8c2" />
+      <directionalLight position={[-5, -2, 3]} intensity={1.05} color="#9ec5e8" />
       <pointLight ref={accentLightRef} position={[-3.2, 1.4, 2.2]} color="#B82925" intensity={3.2} distance={12} />
-      <Environment preset="night" environmentIntensity={0.65} />
+      {/* Procedural offline studio Environment (no external HDRI network fetch, crisp Blue Damascus reflections) */}
+      <Environment resolution={256} environmentIntensity={0.85}>
+        <Lightformer form="rect" intensity={2.4} color="#dbeafe" position={[0, 5, 4]} scale={[10, 2, 1]} />
+        <Lightformer form="rect" intensity={1.8} color="#fef3c7" position={[-6, 2, 2]} rotation={[0, Math.PI / 2, 0]} scale={[8, 3, 1]} />
+        <Lightformer form="rect" intensity={1.6} color="#93c5fd" position={[6, -1, 2]} rotation={[0, -Math.PI / 2, 0]} scale={[8, 3, 1]} />
+        <Lightformer form="ring" intensity={1.2} color="#ffffff" position={[0, 0, -6]} scale={6} />
+      </Environment>
     </>
   )
 }

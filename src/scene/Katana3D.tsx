@@ -115,12 +115,12 @@ export function Katana3D() {
       targetPosX = 0.25
       targetPosY = 0.02
     } else if (route === 'philosophy') {
-      // Philosophy: centered serene vertical balance before the Torii gate
-      targetRotX = 0.04
-      targetRotY = Math.sin(t * 0.3) * 0.22
-      targetRotZ = 0.0
-      targetPosX = 0.0
-      targetPosY = 0.1
+      // Philosophy: prominently framed diagonal unsheathed Blue Damascus blade above the cards
+      targetRotX = 0.12
+      targetRotY = 0.22 + Math.sin(t * 0.35) * 0.24
+      targetRotZ = -1.12
+      targetPosX = 0.15
+      targetPosY = 0.72
     } else if (s < 0.22) {
       // Home Ch 1: Dramatic diagonal suspension framed cleanly on the right of hero typography
       const k = s / 0.22
@@ -208,12 +208,9 @@ export function Katana3D() {
       // Blade Forge Studio: direct user-controlled Iaidō draw (0 = fully sheathed, 1 = fully drawn)
       drawProgress = experienceState.manualDraw * 1.04
       fadeOut = THREE.MathUtils.smoothstep(experienceState.manualDraw, 0.96, 1.0)
-    } else if (route === 'chronicle' || route === 'duels') {
+    } else if (route === 'chronicle' || route === 'duels' || route === 'philosophy') {
       drawProgress = 1.055
       fadeOut = 1
-    } else if (route === 'philosophy') {
-      drawProgress = 0
-      fadeOut = 0
     } else if (s < 0.82) {
       const sealBreak = THREE.MathUtils.smoothstep(s, 0.0, 0.03) * 0.045
       const mainDraw = THREE.MathUtils.smoothstep(s, 0.03, 0.20) * 1.01
