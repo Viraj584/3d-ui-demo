@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --ink: #0a0908;
+    --washi: #f2ece1;
+    --vermilion: #b82925;
+    --brass: #c8a86b;
+    --ash: #7a746c;
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-jp: 'Shippori Mincho', serif;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  html {
+    background-color: var(--ink);
+    color: var(--washi);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  @media (pointer: coarse) {
+    html {
+      cursor: auto;
+    }
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    background-color: var(--ink);
+  }
+
+  a,
+  button,
+  [role='button'] {
+    cursor: none;
+  }
+
+  @media (pointer: coarse) {
+    a,
+    button,
+    [role='button'] {
+      cursor: pointer;
+    }
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-jp {
+  font-family: var(--font-jp);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+.writing-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+}
+
+/* Subtle sumi-e rice paper film grain */
+.washi-grain {
+  background-image: radial-gradient(rgba(242, 236, 225, 0.035) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Hanko red stamp border */
+.hanko-seal {
+  border: 1.5px solid var(--vermilion);
+  color: var(--vermilion);
+  box-shadow: inset 0 0 0 1px rgba(184, 41, 37, 0.25);
+}
+
+/* Editorial hairline divider */
+.hairline {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, currentColor 20%, currentColor 80%, transparent);
+  opacity: 0.2;
+}
+
+/* Kinetic marquee */
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 28s linear infinite;
+}
+
+.animate-marquee-fast {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 14s linear infinite;
+}
+
+/* Hide scrollbars cleanly while keeping native scroll */
+::-webkit-scrollbar {
+  width: 0px;
+  height: 0px;
+}
+
+/* Smooth theme ink inversion */
+.theme-transition {
+  transition: color 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
